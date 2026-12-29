@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sixes &amp; Speed - Free 3D Cricket and Racing Game</title>
-<meta name="description" content="Play Sixes & Speed, a free 3D cricket game by Muhammad Hassan Yaseen. Pick your team, hit fours and sixes, and bowl in 1, 2 or 5 over matches.">
+<title>Unbound Backyard - Free 3D Cricket and Racing Game</title>
+<meta name="description" content="Play Unbound Backyard, a free 3D cricket game by Muhammad Hassan Yaseen. Pick your team, hit fours and sixes, and bowl in 1, 2 or 5 over matches.">
 <meta name="google-site-verification" content="_XAo0Z4Gs6sBJLuPjkYawB0wJfjNoMJzLHGb3A6j5EI" />
 <meta name="claude:search" content="A 3D cricket game for touch screens. You pick a team and a 1, 2 or 5 over match, bat by timing shots, then bowl to defend your score. A green stadium with a pitch, wickets and boundary.">
 <style>
@@ -25,7 +25,7 @@ button.go,button.on{background:var(--willow);color:#10261b}
 </style>
 </head>
 <body>
-<div id="top" class="bar"><div id="score">Sixes & Speed</div><div id="msg"></div></div>
+<div id="top" class="bar"><div id="score">Unbound Backyard</div><div id="msg"></div></div>
 <div id="bottom" class="bar"><div id="meter"><div id="pin"></div></div><div id="buttons"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -101,7 +101,7 @@ const TEAMS=[['Pakistan','',0x0b7a3b],['Australia','',0xf2c200],['England','',0x
 let inns,runs,wkts,balls,target,state,t,d,path,me,opp,overs,maxW,swing=0,line=0,fast=false,pin=0,loft=false;
 function batButtons(rest){buttons([[loft?'Lofted':'Grounded',()=>{loft=!loft;batButtons(rest)},loft?'on':''],...rest])}
 function hud(){$('score').textContent=`${(inns==1?me:opp)[0]} ${runs}/${wkts}  (${Math.floor(balls/6)}.${balls%6} of ${overs})`+(inns==2?`  Target ${target}`:'')}
-function cricketMenu(){state='menu';$('score').textContent='Sixes & Speed';$('meter').style.display='none';say('Choose your team');
+function cricketMenu(){state='menu';$('score').textContent='Unbound Backyard';$('meter').style.display='none';say('Choose your team');
   buttons(TEAMS.map(a=>[a[0],()=>{me=a;say(`${a[0]}. Choose your opponent`);
     buttons(TEAMS.filter(b=>b!=a).map(b=>[b[0],()=>{opp=b;say(`${me[0]} v ${b[0]}. Choose the match`);
       buttons([1,2,5].map(o=>[`${o} over${o>1?'s':''}, ${o<5?2:5} wickets`,()=>{overs=o;maxW=o<5?2:5;start(1)}]))}]))}]))}
@@ -243,8 +243,8 @@ function shelf(type,look){
       if(own.includes(name)){kit[type]=name;keep()}shelf(type,name)},(look||kit[type])==name?'on':'']),
     ...(locked?[[`Unlock ${item[1]}`,()=>{if(save.coins<item[1])return say(`You need ${item[1]-save.coins} more coins for ${look}.`);
       save.coins-=item[1];own.push(look);kit[type]=look;keep();shelf(type,look)},'go']]:[]),['Back',shop]])}
-function wallet(){$('score').textContent=`${NAMES[save.hero]}  ·  ${save.coins} coins`}
-function menu(){trying=null;zoom=false;heroes.forEach((g,i)=>setLook(g,i,1));state='menu';race=null;$('meter').style.display='none';wallet();say(`You are ${NAMES[save.hero]}. Your rival is ${NAMES[1-save.hero]}.`);
+function wallet(){$('score').textContent=`Unbound Backyard  ·  ${save.coins} coins`}
+function menu(){trying=null;zoom=false;heroes.forEach((g,i)=>setLook(g,i,1));state='menu';race=null;$('meter').style.display='none';wallet();say(`You are ${NAMES[save.hero]}. Your rival is ${NAMES[1-save.hero]}. By Unbound Legacy.`);
   buttons([['Cricket',cricketMenu,'go'],['Racing',racingMenu],['Garage',garage],['Kit Shop',shop],['▶ Watch ad +100',watchAd],['Play as '+NAMES[1-save.hero],()=>{save.hero=1-save.hero;keep();menu()}]])}
 // Cars, circuits and driving (original designs)
 // name, price, top speed, paint, accent
